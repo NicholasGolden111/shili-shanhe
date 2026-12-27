@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#315f5e">
+<title>诗里山河 · 古诗词闯关</title>
+<style>
+/*__STYLES__*/
+</style>
+</head>
+<body>
+<a class="skip-link" href="#mainViews">跳到主要内容</a>
+
+<!-- 流动的诗画背景：全部为离线 SVG 与 CSS -->
+<div class="page-bg" aria-hidden="true">
+  <svg class="scenery-svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="bgSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f7eedf"/>
+        <stop offset=".46" stop-color="#ecf0e4"/>
+        <stop offset=".72" stop-color="#cbdcd2"/>
+        <stop offset="1" stop-color="#aac9bf"/>
+      </linearGradient>
+      <radialGradient id="bgSunGlow" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#f8dfaa" stop-opacity=".9"/>
+        <stop offset=".45" stop-color="#f7dca4" stop-opacity=".42"/>
+        <stop offset="1" stop-color="#f7dca4" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="bgFar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#8fb3a7" stop-opacity=".72"/>
+        <stop offset="1" stop-color="#b9d2c8" stop-opacity=".15"/>
+      </linearGradient>
+      <linearGradient id="bgMid" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4e8178" stop-opacity=".82"/>
+        <stop offset=".7" stop-color="#76a397" stop-opacity=".56"/>
+        <stop offset="1" stop-color="#a9c9be" stop-opacity=".12"/>
+      </linearGradient>
+      <linearGradient id="bgNear" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#315b58"/>
+        <stop offset="1" stop-color="#1f3e3e"/>
+      </linearGradient>
+      <linearGradient id="bgWater" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d7e6dd" stop-opacity=".25"/>
+        <stop offset=".4" stop-color="#a9c9be" stop-opacity=".7"/>
+        <stop offset="1" stop-color="#7fa79f"/>
+      </linearGradient>
+      <filter id="bgBlur" x="-20%" y="-120%" width="140%" height="340%">
+        <feGaussianBlur stdDeviation="16"/>
+      </filter>
+      <filter id="bgBlurSmall" x="-20%" y="-120%" width="140%" height="340%">
+        <feGaussianBlur stdDeviation="7"/>
+      </filter>
+    </defs>
+    <rect width="1600" height="1000" fill="url(#bgSky)"/>
+    <circle cx="1215" cy="190" r="288" fill="url(#bgSunGlow)"/>
+    <circle cx="1215" cy="190" r="68" fill="#f6dfb0" opacity=".82"/>
+    <circle cx="1215" cy="190" r="68" fill="none" stroke="#fff5dd" stroke-opacity=".38" stroke-width="1.5"/>
+
+    <!-- 流云 -->
+    <g fill="#fffaf0" opacity=".48">
+      <path d="M72 264 C122 244 164 250 205 258 C244 230 306 230 348 252 C389 236 442 245 465 264 C398 274 369 268 325 274 C274 286 190 279 140 281 C101 282 72 272 72 264Z"/>
+      <path d="M868 159 C911 143 951 146 982 154 C1003 134 1060 133 1094 150 C1135 140 1170 151 1192 162 C1144 170 1114 164 1080 171 C1035 180 984 172 943 174 C905 176 874 168 868 159Z" opacity=".62"/>
+      <path d="M1276 314 C1328 294 1372 302 1405 309 C1443 290 1493 294 1522 310 C1481 323 1436 320 1397 324 C1348 332 1306 325 1276 314Z" opacity=".55"/>
+    </g>
+    <!-- 飞鸟 -->
+    <g fill="none" stroke="#3e5b59" stroke-width="2.3" stroke-linecap="round" opacity=".62">
+      <path d="M966 245 q10 -11 21 0 q11 -11 21 0"/>
+      <path d="M1019 223 q7 -8 15 0 q8 -8 15 0"/>
+      <path d="M913 275 q6 -7 13 0 q7 -7 13 0" opacity=".7"/>
+      <path d="M1084 288 q5 -6 11 0 q6 -6 11 0" opacity=".6"/>
+    </g>
+
+    <!-- 远山 -->
+    <path d="M-40 617 C80 566 150 438 254 518 C328 576 398 497 478 452 C556 405 616 500 698 471 C778 440 846 514 928 478 C1022 437 1092 520 1188 458 C1277 399 1346 473 1436 438 C1510 408 1570 471 1660 448 L1660 1000 L-40 1000 Z" fill="url(#bgFar)"/>
+    <path d="M-40 706 C36 662 108 614 170 633 C225 649 262 548 324 513 C366 490 408 562 464 597 C528 637 602 603 674 639 C754 680 824 651 899 660 C992 673 1058 546 1150 512 C1206 492 1244 574 1300 606 C1386 654 1470 605 1560 621 C1604 628 1628 652 1660 659 L1660 1000 L-40 1000 Z" fill="url(#bgMid)"/>
+    <!-- 山间云雾 -->
+    <g fill="#fffdf5" filter="url(#bgBlur)">
+      <ellipse cx="498" cy="698" rx="420" ry="32" opacity=".44"/>
+      <ellipse cx="1110" cy="666" rx="360" ry="26" opacity=".38"/>
+      <ellipse cx="800" cy="760" rx="580" ry="34" opacity=".3"/>
+      <ellipse cx="250" cy="595" rx="190" ry="18" opacity=".27"/>
+    </g>
+    <!-- 山脊小树 -->
+    <g fill="none" stroke="#2f5551" stroke-linecap="round" opacity=".58">
+      <path d="M352 512 l-9 -32 M352 512 l8 -39 M352 512 l-18 -18 M352 512 l20 -22" stroke-width="3"/>
+      <path d="M1187 503 l-8 -29 M1187 503 l9 -37 M1187 503 l-18 -18 M1187 503 l18 -20" stroke-width="3"/>
+      <path d="M1286 583 l-7 -25 M1286 583 l7 -29 M1286 583 l-15 -15" stroke-width="2.6"/>
+      <path d="M240 616 l-7 -25 M240 616 l7 -30 M240 616 l-15 -14" stroke-width="2.6"/>
+    </g>
+
+    <!-- 湖水 -->
+    <rect x="0" y="836" width="1600" height="210" fill="url(#bgWater)"/>
+    <g fill="none" stroke="#f9f5e9" stroke-width="2" stroke-linecap="round" opacity=".36">
+      <path d="M440 878 q46 -7 92 0 M588 879 q34 -6 68 0 M730 895 q58 -7 116 0"/>
+      <path d="M560 914 q26 -5 52 0 M860 918 q36 -6 72 0 M930 882 q24 -4 48 0 M700 936 q42 -6 84 0"/>
+      <path d="M472 952 q24 -5 48 0 M1000 944 q30 -5 60 0 M840 961 q22 -4 44 0"/>
+    </g>
+    <!-- 远帆 -->
+    <g opacity=".58" fill="#365b5b">
+      <path d="M896 866 l25 0 l-4 9 l-16 0 Z"/>
+      <path d="M908 860 l1 -31 l21 26 Z" fill="#f1e5cb"/>
+      <path d="M908 864 l-15 0 l7 -19 Z" fill="#f1e5cb" opacity=".9"/>
+      <path d="M867 886 l44 0 l-7 9 l-29 0 Z" opacity=".5"/>
+      <path d="M883 882 l1 -18 l13 15 Z" fill="#efe1c4" opacity=".85"/>
+    </g>
+
+    <!-- 近景山石与松 -->
+    <path d="M-30 1000 L-30 748 C66 698 118 630 171 646 C223 662 258 735 318 768 C382 803 448 807 494 857 C522 889 546 948 566 1000 Z" fill="url(#bgNear)"/>
+    <path d="M1640 1000 L1640 759 C1548 706 1490 624 1431 635 C1367 647 1332 722 1278 748 C1212 781 1162 808 1131 862 C1112 896 1104 952 1086 1000 Z" fill="url(#bgNear)"/>
+    <path d="M-10 805 C70 760 128 693 165 681 C205 669 250 735 300 780 C240 760 188 793 132 825 C83 854 36 863 -10 880 Z" fill="#46756d" opacity=".55"/>
+    <path d="M1620 814 C1538 750 1492 670 1445 668 C1398 667 1363 735 1304 774 C1360 761 1408 795 1460 830 C1518 867 1575 872 1620 881 Z" fill="#46756d" opacity=".48"/>
+    <!-- 两株崖松 -->
+    <g fill="none" stroke="#1c3938" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M110 1000 C117 902 121 797 181 684" stroke-width="18"/>
+      <path d="M142 839 C186 793 229 784 284 750 M165 742 C223 710 273 704 333 668 M180 689 C136 667 99 630 68 598 M137 885 C98 856 72 848 38 820" stroke-width="9"/>
+      <path d="M106 1000 C113 902 120 790 181 684" stroke="#48766e" stroke-width="4" opacity=".45"/>
+      <g fill="#254c49" stroke="none">
+        <path d="M42 604 C80 563 134 561 168 590 C124 585 97 604 68 626 Z"/>
+        <path d="M76 604 C124 570 188 573 224 607 C176 594 144 610 112 632 Z"/>
+        <path d="M216 715 C266 681 316 686 352 716 C310 706 275 719 250 740 Z"/>
+        <path d="M268 697 C302 655 368 652 409 687 C362 677 330 689 298 717 Z"/>
+        <path d="M258 762 C308 733 353 741 392 770 C348 759 317 775 290 795 Z"/>
+        <path d="M38 829 C80 790 135 793 172 827 C127 814 94 831 67 852 Z"/>
+        <path d="M152 858 C200 820 251 830 282 860 C240 846 208 863 180 883 Z" opacity=".85"/>
+      </g>
+      <path d="M1585 1000 C1576 898 1570 796 1512 690" stroke-width="18"/>
+      <path d="M1556 850 C1504 806 1471 790 1426 760 M1537 748 C1482 718 1431 708 1378 676 M1524 700 C1560 670 1598 632 1628 606 M1558 894 C1590 862 1614 851 1642 832" stroke-width="9"/>
+      <path d="M1580 1000 C1576 892 1568 791 1512 690" stroke="#48766e" stroke-width="4" opacity=".45"/>
+      <g fill="#254c49" stroke="none">
+        <path d="M1402 761 C1436 711 1492 708 1530 742 C1488 727 1458 751 1428 780 Z"/>
+        <path d="M1360 680 C1400 643 1465 647 1500 680 C1454 665 1421 682 1392 706 Z"/>
+        <path d="M1432 715 C1462 678 1520 681 1557 714 C1512 699 1484 717 1460 736 Z" opacity=".9"/>
+        <path d="M1548 824 C1504 785 1444 793 1403 830 C1446 813 1484 831 1514 855 Z"/>
+        <path d="M1588 812 C1554 783 1520 787 1488 809 C1522 801 1547 813 1570 834 Z" opacity=".8"/>
+      </g>
+    </g>
+    <g filter="url(#bgBlurSmall)" fill="#fffdf7" opacity=".32">
+      <ellipse cx="160" cy="860" rx="180" ry="20"/>
+      <ellipse cx="1450" cy="840" rx="180" ry="18"/>
+    </g>
+
+    <!-- 右上：探出的梅枝 -->
+    <g class="plum-branch" fill="none" stroke-linecap="round">
+      <path d="M1655 78 C1585 102 1515 108 1456 150 C1408 183 1394 204 1324 211 C1288 215 1250 238 1214 247" stroke="#443d35" stroke-width="10" opacity=".82"/>
+      <path d="M1514 116 C1488 156 1483 195 1450 238 M1448 154 C1414 140 1382 123 1350 120 M1385 191 C1362 220 1320 238 1280 242 M1486 138 C1510 164 1544 181 1586 200 M1422 195 C1392 196 1364 204 1332 224" stroke="#51473b" stroke-width="5" opacity=".78"/>
+      <path d="M1584 103 C1562 117 1548 135 1536 151" stroke="#51473b" stroke-width="3.5" opacity=".76"/>
+      <g fill="#f1bfb9" stroke="none" opacity=".94">
+        <g transform="translate(1466 164)"><circle cx="0" cy="-8" r="8"/><circle cx="8" cy="-2" r="8"/><circle cx="5" cy="8" r="8"/><circle cx="-5" cy="8" r="8"/><circle cx="-8" cy="-2" r="8"/><circle cx="0" cy="0" r="3.2" fill="#c78550"/></g>
+        <g transform="translate(1378 132)"><circle cx="0" cy="-7" r="7"/><circle cx="7" cy="-2" r="7"/><circle cx="4" cy="7" r="7"/><circle cx="-5" cy="7" r="7"/><circle cx="-7" cy="-2" r="7"/><circle cx="0" cy="0" r="2.8" fill="#c78550"/></g>
+        <g transform="translate(1332 210)" opacity=".88"><circle cx="0" cy="-6" r="6"/><circle cx="6" cy="-2" r="6"/><circle cx="4" cy="6" r="6"/><circle cx="-4" cy="6" r="6"/><circle cx="-6" cy="-2" r="6"/><circle cx="0" cy="0" r="2.4" fill="#c78550"/></g>
+        <g transform="translate(1568 190)" opacity=".8"><circle cx="0" cy="-6" r="6"/><circle cx="6" cy="-2" r="6"/><circle cx="4" cy="6" r="6"/><circle cx="-4" cy="6" r="6"/><circle cx="-6" cy="-2" r="6"/><circle cx="0" cy="0" r="2.4" fill="#c78550"/></g>
+        <g transform="translate(1514 147)" opacity=".85"><circle cx="0" cy="-6" r="6"/><circle cx="6" cy="-2" r="6"/><circle cx="4" cy="6" r="6"/><circle cx="-4" cy="6" r="6"/><circle cx="-6" cy="-2" r="6"/><circle cx="0" cy="0" r="2.4" fill="#c78550"/></g>
+        <circle cx="1270" cy="246" r="4.5" fill="#e9a8a4"/>
+        <circle cx="1428" cy="244" r="4" fill="#f4ccc3"/>
+        <circle cx="1300" cy="237" r="3.4" fill="#f4ccc3"/>
+        <circle cx="1488" cy="190" r="3.2" fill="#e9a8a4"/>
+      </g>
+    </g>
+  </svg>
+  <div class="bg-grain"></div>
+</div>
+<div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <button class="brand" id="brandBtn" type="button" aria-label="诗里山河，回到闯关诗会">
+    <span class="brand-seal" aria-hidden="true">诗</span>
+    <span class="brand-text"><b>诗里山河</b><small>古诗词闯关</small></span>
+  </button>
+  <nav class="main-nav" aria-label="主导航">
+    <button class="nav-btn active" type="button" data-nav="home">闯关诗会</button>
+    <button class="nav-btn" type="button" data-nav="preview">诗卷阁</button>
+    <button class="nav-btn" type="button" data-nav="archive">学童档案</button>
+    <button class="nav-btn" type="button" data-nav="import">添诗入卷</button>
+  </nav>
+  <div class="topbar-right">
+    <div class="profile-chip" id="profileChip">
+      <span class="avatar-dot" id="headerAvatar" aria-hidden="true">童</span>
+      <select id="profileSelect" aria-label="切换当前学童"><option value="">领取诗笺</option></select>
+    </div>
+    <button class="music-btn" id="musicBtn" type="button" aria-label="开启或关闭丝竹音乐" title="丝竹音乐">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3Zm10-2a3 3 0 1 1-3-3 3 3 0 0 1 3 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="musicLabel">丝竹待启</span>
+    </button>
+  </div>
+</header>
+
+<main class="views" id="mainViews">
+
+  <!-- ======================== 首页 ======================== -->
+  <section class="view view-home active" id="view-home" aria-label="闯关诗会">
+    <div class="home-wrap">
+      <div class="hero-copy">
+        <p class="hero-kicker"><span></span>江苏省小学古诗词闯关<span></span></p>
+        <h1><span class="hero-ink">诗里</span><span class="hero-red">山河</span></h1>
+        <svg class="hero-flourish" viewBox="0 0 420 28" aria-hidden="true"><path d="M4 16 C86 3 172 25 264 12 C318 5 365 10 416 16" fill="none" stroke="#ae4438" stroke-width="3.5" stroke-linecap="round" opacity=".8"/><path d="M112 22 C166 18 210 19 252 20" fill="none" stroke="#ae4438" stroke-width="1.2" stroke-linecap="round" opacity=".5"/></svg>
+        <p class="hero-slogan">一卷诗书，一场奇遇。<br>与诗卷先生对句，做自己的小诗仙。</p>
+        <div class="hero-chips" aria-label="玩法特点"><span>随机抽题</span><i></i><span>限时落墨</span><i></i><span>五关成章</span></div>
+        <div class="hero-profile-line" id="heroProfileLine"></div>
+      </div>
+      <div class="home-panel scroll-panel">
+        <span class="rod rod-top" aria-hidden="true"></span>
+        <div class="home-panel-inner">
+          <div class="panel-head">
+            <span class="mini-seal" aria-hidden="true">签</span>
+            <div><h2>今日诗签</h2><p>摇一支灵签，会一位诗人</p></div>
+          </div>
+          <div class="home-section">
+            <div class="section-label"><span>择一卷诗海</span><small id="scopeSummary">全部年级 · 共 113 首</small></div>
+            <div class="chip-grid" id="scopeGrades"></div>
+            <div class="term-row" id="scopeTerms"></div>
+          </div>
+          <div class="time-setting" id="timeSetting">
+            <div class="time-setting-head">
+              <span class="time-label">每关答题时间</span>
+              <small id="timeCurrent">当前每关 60 秒 · 可点选或自定义</small>
+            </div>
+            <div class="time-controls">
+              <div class="time-presets" id="timePresets" role="group" aria-label="常用答题时间"></div>
+              <div class="time-custom">
+                <label for="customRoundSeconds">自定义</label>
+                <input id="customRoundSeconds" type="number" inputmode="numeric" min="15" max="300" step="1" value="60" aria-label="自定义每关答题秒数">
+                <span class="time-unit">秒</span>
+                <button class="time-apply" id="applyCustomTime" type="button">设定</button>
+              </div>
+            </div>
+          </div>
+          <div class="score-teaser" id="scoreTeaser" aria-label="得分规则"></div>
+          <button class="btn btn-primary btn-big" id="startBtn" type="button"><span>摇签入局</span><span class="btn-star" aria-hidden="true">✦</span></button>
+          <div class="home-links">
+            <button class="link-btn" id="homePreviewBtn" type="button">还没背熟？先去诗卷阁</button>
+            <button class="link-btn" id="homeArchiveBtn" type="button">看看排行榜</button>
+          </div>
+        </div>
+        <span class="rod rod-bottom" aria-hidden="true"></span>
+      </div>
+    </div>
+    <p class="home-footnote"><span class="footnote-dot"></span>每局随机抽取五首诗，篇目与题型每局重新洗牌<span class="footnote-dot"></span></p>
+  </section>
+
+  <!-- ======================== 闯关舞台 ======================== -->
+  <section class="view view-game" id="view-game" aria-label="闯关答题">
+    <div class="game-stage" id="gameStage">
+      <div class="stage-wash" aria-hidden="true"></div>
+      <div class="game-hud">
+        <div class="hud-round"><span class="hud-label">五关成章</span><div class="round-marks" id="roundMarks"></div></div>
+        <div class="hud-scope" id="hudScope">全部诗卷</div>
+        <div class="hud-score"><span class="hud-label">文墨</span><b id="hudScore">0</b></div>
+      </div>
+
+      <div class="prompt-scroll" id="promptScroll">
+        <div class="prompt-paper">
+          <div class="prompt-meta"><span class="type-tag" id="roundType">接句</span><span id="roundCounter">第 1 关</span><span class="prompt-context" id="promptContext"></span></div>
+          <h2 id="promptLead">请接出下一句</h2>
+          <div class="prompt-body" id="promptBody"></div>
+          <div class="prompt-hint" id="promptHint" hidden></div>
+          <div class="timer-wrap" id="timerWrap">
+            <div class="timer-head"><span id="timerMood">诗意正浓</span><span><b id="timerText">60.0</b><small> 秒</small></span></div>
+            <div class="timer-track"><div class="timer-bar" id="timerBar"></div><span class="timer-tick" style="left:66.667%"></span><span class="timer-tick" style="left:40%"></span><span class="timer-tick" style="left:16.667%"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="poet-bubble" id="poetBubble" aria-live="polite">先读题，莫着急，慢慢想。</div>
+      <div class="poet-wrap" id="poetWrap" aria-hidden="true"></div>
+
+      <div class="desk" aria-hidden="true">
+        <svg class="desk-art" viewBox="0 0 640 200" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="deskTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b6845"/><stop offset="1" stop-color="#70452d"/></linearGradient>
+            <linearGradient id="deskFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#643a25"/><stop offset="1" stop-color="#3b2117"/></linearGradient>
+            <linearGradient id="deskEdge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c2d1d"/><stop offset=".5" stop-color="#865537"/><stop offset="1" stop-color="#4a2b1c"/></linearGradient>
+          </defs>
+          <ellipse cx="320" cy="191" rx="292" ry="9" fill="#152524" opacity=".24"/>
+          <rect x="24" y="62" width="26" height="128" rx="4" fill="#3a2116"/>
+          <rect x="590" y="62" width="26" height="128" rx="4" fill="#3a2116"/>
+          <path d="M52 27 L590 27 L640 68 L0 68 Z" fill="url(#deskTop)" stroke="#3d2418" stroke-width="2"/>
+          <path d="M0 68 H640 V158 Q640 172 628 172 H12 Q0 172 0 158 Z" fill="url(#deskFront)"/>
+          <rect x="0" y="68" width="640" height="9" fill="url(#deskEdge)" opacity=".85"/>
+          <rect x="150" y="100" width="340" height="46" rx="8" fill="#28160f" opacity=".42"/>
+          <g fill="none" stroke="#cda370" stroke-width="1.5" opacity=".34">
+            <path d="M168 123 C195 110 216 136 244 122 C262 113 282 115 300 123"/>
+            <path d="M340 123 C370 111 392 136 420 122 C438 113 456 115 474 124"/>
+            <circle cx="320" cy="123" r="7"/>
+          </g>
+          <!-- 笔筒 -->
+          <g transform="translate(88 31)">
+            <path d="M19 27 L6 1" stroke="#7c5c3d" stroke-width="3" stroke-linecap="round"/>
+            <path d="M6 1 l-5 -9 l9 5 Z" fill="#2b2a27"/>
+            <path d="M24 26 L22 -4" stroke="#b18b5f" stroke-width="3" stroke-linecap="round"/>
+            <path d="M36 26 L48 0" stroke="#5c4130" stroke-width="3" stroke-linecap="round"/>
+            <path d="M48 0 l6 -7 l-2 10 Z" fill="#343630"/>
+            <rect x="0" y="22" width="50" height="36" rx="7" fill="#d9c8a4" stroke="#5c4530" stroke-width="1.5"/>
+            <path d="M2 33 H48" stroke="#a53c31" stroke-width="5" opacity=".75"/>
+            <path d="M8 24 q17 8 34 0" stroke="#fff7e5" stroke-width="2" fill="none" opacity=".55"/>
+          </g>
+          <!-- 砚台与墨 -->
+          <g transform="translate(535 57)">
+            <ellipse cx="0" cy="3" rx="56" ry="17" fill="#1d2222"/>
+            <ellipse cx="0" cy="-1" rx="55" ry="17" fill="#3d4948"/>
+            <ellipse cx="0" cy="-3" rx="43" ry="11" fill="#121b1d"/>
+            <ellipse cx="-8" cy="-4" rx="17" ry="4" fill="#6f9290" opacity=".36"/>
+            <g transform="translate(22 -17) rotate(24)"><rect x="-8" y="-3" width="24" height="10" rx="2" fill="#1c2021"/><rect x="-10" y="-3" width="15" height="10" rx="2" fill="#8d744e" opacity=".8"/></g>
+          </g>
+          <!-- 香炉 -->
+          <g transform="translate(556 20)" opacity=".9">
+            <path d="M0 11 C2 3 10 3 12 11 C14 17 26 17 28 11 C30 3 38 3 40 11" fill="none" stroke="#fff8ea" stroke-width="2" opacity=".45" stroke-linecap="round"/>
+            <path d="M-4 17 C-2 27 6 29 10 29 H30 C34 29 42 27 44 17 Z" fill="#505450"/>
+            <ellipse cx="20" cy="17" rx="24" ry="6" fill="#6f756e"/>
+            <path d="M-2 21 L-12 27 M42 21 L52 27" stroke="#505450" stroke-width="4" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <div class="paper-sheet" id="paperSheet">
+          <div class="paper-writing" id="paperWriting"></div>
+          <span class="paper-stamp" id="paperStamp" aria-hidden="true">诗</span>
+        </div>
+      </div>
+
+      <div class="student-wrap" id="studentWrap" aria-hidden="true"></div>
+
+      <div class="answer-dock" id="answerDock">
+        <div class="answer-input-wrap" id="answerInputWrap">
+          <span class="ink-drop" aria-hidden="true"></span>
+          <input id="answerInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="在这里写下诗句，不用标点…" aria-label="输入答案">
+        </div>
+        <button class="btn-hint" id="hintBtn" type="button" title="向诗卷先生讨一点提示，扣 50 文墨">提示 <small>−50</small></button>
+        <button class="btn-submit" id="submitBtn" type="button">落墨</button>
+      </div>
+
+      <div class="verdict-layer" id="verdictLayer" hidden>
+        <div class="verdict-card scroll-panel" role="dialog" aria-modal="true" aria-labelledby="verdictTitle">
+          <div class="verdict-inner" id="verdictContent"></div>
+        </div>
+      </div>
+
+      <div class="result-layer" id="resultLayer" hidden>
+        <div class="result-card scroll-panel" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+          <div class="result-inner" id="resultContent"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== 诗卷阁 ======================== -->
+  <section class="view page-view" id="view-preview" aria-label="诗卷阁预习">
+    <div class="page-head">
+      <div>
+        <p class="page-eyebrow">预习 · 诗卷阁</p>
+        <h2>先把诗读熟，再去闯关</h2>
+        <p class="page-desc">一到六年级 · 上下册 · 所有诗篇都在这里，点开一首便可读原文、看译文和注释，再遮一遮背着玩。</p>
+      </div>
+      <div class="page-stat" id="previewStat"></div>
+    </div>
+    <div class="paper-panel preview-panel">
+      <div class="grade-tabs" id="gradeTabs" role="tablist" aria-label="选择年级"></div>
+      <div class="preview-toolbar">
+        <div class="seg-tabs" id="termTabs" role="tablist" aria-label="选择册别"></div>
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="previewSearch" type="search" placeholder="查找诗题、诗人、诗句或译文" aria-label="查找诗题、诗人、诗句或译文" maxlength="30">
+        </label>
+      </div>
+      <div class="preview-meta" id="previewMeta"></div>
+      <div class="poem-grid" id="poemGrid"></div>
+      <div class="empty-state" id="previewEmpty" hidden></div>
+    </div>
+  </section>
+
+  <!-- ======================== 学童档案 ======================== -->
+  <section class="view page-view" id="view-archive" aria-label="学童档案与排行榜">
+    <div class="page-head">
+      <div>
+        <p class="page-eyebrow">档案 · 榜上群英</p>
+        <h2>每个小诗童，都有自己的诗路</h2>
+        <p class="page-desc">档案自动保存在这台设备上。每完成一局，成绩都会记入档案，和小伙伴比一比吧。</p>
+      </div>
+      <button class="btn btn-primary" id="addProfileBtn" type="button"><span class="btn-plus" aria-hidden="true">＋</span> 新添学童</button>
+    </div>
+    <div class="archive-layout">
+      <div class="paper-panel profiles-panel">
+        <div class="panel-title-row"><h3>小小诗童</h3><span id="profileCount" class="soft-count"></span></div>
+        <div class="profile-cards" id="profileCards"></div>
+        <div class="recent-box" id="recentBox"></div>
+      </div>
+      <div class="paper-panel board-panel">
+        <div class="panel-title-row"><h3>榜上群英</h3><span class="board-note" id="boardRoundNote">每关 60 秒 · 同分看答对题数</span></div>
+        <div class="board-filter" id="boardFilter" role="group" aria-label="选择排行榜限时"></div>
+        <div class="board-wrap" id="leaderboard"></div>
+        <p class="board-tip"><span class="tip-seal" aria-hidden="true">榜</span>同一限时下比较成绩，每一局随机五关，最高可得 <b>1500</b> 文墨。使用提示每关会少 50 文墨。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== 添诗入卷 ======================== -->
+  <section class="view page-view" id="view-import" aria-label="导入古诗词">
+    <div class="page-head">
+      <div>
+        <p class="page-eyebrow">导入 · 添诗入卷</p>
+        <h2>把喜欢的诗，添进山河</h2>
+        <p class="page-desc">可以单篇细添，也可以一次批量收入多首。导入的诗会出现在“诗卷阁”，也会加入随机闯关题库。</p>
+      </div>
+      <div class="page-stat page-stat-compact"><b id="customCount">0</b><span>首自添诗篇</span></div>
+    </div>
+    <div class="import-layout">
+      <div class="paper-panel import-panel">
+        <div class="import-tabs" role="tablist" aria-label="导入方式">
+          <button class="import-tab active" type="button" data-import-tab="single" role="tab">单篇导入</button>
+          <button class="import-tab" type="button" data-import-tab="batch" role="tab">批量导入</button>
+        </div>
+        <div class="import-pane" id="importSinglePane">
+          <form id="singleForm" novalidate>
+            <div class="form-row two">
+              <label class="field"><span>诗题 <em>*</em></span><input id="singleTitle" type="text" maxlength="36" placeholder="例：山村咏怀" required></label>
+              <label class="field"><span>作者 <em>*</em></span><input id="singleAuthor" type="text" maxlength="20" placeholder="例：邵雍" required></label>
+            </div>
+            <div class="form-row two">
+              <label class="field"><span>朝代 <i>可不填</i></span><input id="singleDynasty" type="text" maxlength="10" placeholder="例：宋"></label>
+              <label class="field"><span>年级与册别 <em>*</em></span><select id="singleGradeTerm" required></select></label>
+            </div>
+            <label class="field"><span>诗句正文 <em>*</em> <i>一句一行</i></span><textarea id="singleText" rows="5" placeholder="一去二三里，烟村四五家。&#10;亭台六七座，八九十枝花。"></textarea></label>
+            <label class="field"><span>白话译文 <i>可不填，填了更好懂</i></span><textarea id="singleMeaning" rows="3" maxlength="1200" placeholder="例：一眼望去有两三里的远，轻烟笼罩着四五户人家。亭台有六七座，花有八九十枝。"></textarea></label>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">收入诗卷</button>
+              <button class="btn btn-ghost" type="reset">清空重写</button>
+            </div>
+          </form>
+        </div>
+        <div class="import-pane" id="importBatchPane" hidden>
+          <form id="batchForm" novalidate>
+            <div class="batch-head">
+              <label class="field-label" for="batchText"><span>诗卷文本 <em>*</em></span></label>
+              <button class="link-btn" id="fillBatchSample" type="button">填入示例</button>
+            </div>
+            <textarea id="batchText" class="batch-textarea" rows="13" spellcheck="false" placeholder="山村咏怀｜邵雍｜宋｜一年级上册&#10;一去二三里，烟村四五家。&#10;亭台六七座，八九十枝花。&#10;译：一眼望去有两三里的远，轻烟笼罩着四五户人家。&#10;&#10;江上｜王安石｜宋｜三年级上册&#10;江北秋阴一半开，晚云含雨却低回。&#10;青山缭绕疑无路，忽见千帆隐映来。&#10;译：江北秋天的阴云散开了一半……"></textarea>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">一次收入诗卷</button>
+              <button class="btn btn-ghost" id="clearBatchBtn" type="button">清空文本</button>
+            </div>
+          </form>
+        </div>
+        <div class="import-result" id="importResult" hidden></div>
+      </div>
+      <aside class="paper-panel import-guide">
+        <span class="mini-seal guide-seal" aria-hidden="true">格</span>
+        <h3>诗卷样式</h3>
+        <p class="guide-intro">每首诗先写“抬头”，再逐行写诗句；可添一行“译：……”写白话译文，诗与诗之间空一行更清楚。</p>
+        <div class="guide-code" aria-label="批量导入格式示例">
+          <div><span class="code-title">诗题</span><span class="code-sep">｜</span><span class="code-author">作者</span><span class="code-sep">｜</span><span class="code-dynasty">朝代</span><span class="code-sep">｜</span><span class="code-grade">一年级上册</span></div>
+          <div class="code-poem">一去二三里，烟村四五家。<br>亭台六七座，八九十枝花。</div>
+          <div class="code-meaning">译：一眼望去有两三里的远，轻烟笼罩着四五户人家……</div>
+        </div>
+        <ul class="guide-list">
+          <li><b>抬头</b>：用竖线“｜”或“|”隔开四项，朝代可留空。</li>
+          <li><b>册别</b>：可写“三年级上册”，也可简写“3上”“三上”。</li>
+          <li><b>诗句</b>：一句一行，至少两行；可带标点，答题时不用带。</li>
+          <li><b>译文</b>：从新的一行写“译：……”（或“释义：……”）；也可写“注：……”补充小注。</li>
+          <li><b>重名</b>：与已有诗篇相同的诗会自动跳过，不会重复收录。</li>
+        </ul>
+        <div class="guide-quote">“熟读唐诗三百首，不会作诗也会吟。”</div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div class="modal-layer" id="modalLayer" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<noscript><div class="noscript-note">这个闯关诗会需要启用 JavaScript 才能运行，请在浏览器设置中开启后刷新页面。</div></noscript>
+
+<script>
+/*__SCRIPT__*/
+</script>
+</body>
+</html>
